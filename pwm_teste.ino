@@ -40,7 +40,7 @@ void setup() {
   Serial.println(F("Ranging started"));
 
   // Valid timing budgets: 15, 20, 33, 50, 100, 200 and 500ms!
-  vl53.setTimingBudget(50);
+  vl53.setTimingBudget(500);
   Serial.print(F("Timing budget (ms): "));
   Serial.println(vl53.getTimingBudget());
 
@@ -64,13 +64,13 @@ void loop() {
 
   if (vl53.dataReady()) {
     // new measurement for the taking!
-    distance =  vl53.distance();
+    distance = - vl53.distance();
     // if (distance == -1) {
     //   // something went wrong!
     //   Serial.print(F("Couldn't get distance: "));
     //   Serial.println(vl53.vl_status);
     // }
-   // distance += 210;
+     distance += 220;
     Serial.println(distance);
     
     
